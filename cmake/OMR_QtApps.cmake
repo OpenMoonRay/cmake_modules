@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # https://github.com/OpenMoonRay
 
-function(omr_configure_qt_apps)
-    if(NOT ARGN)
+# Qt's CMake functions need variables set by find_package in the directory scope.
+macro(omr_configure_qt_apps)
+    if("${ARGN}" STREQUAL "")
         message(FATAL_ERROR "omr_configure_qt_apps requires Qt5 components")
     endif()
 
@@ -22,4 +23,4 @@ function(omr_configure_qt_apps)
         message(FATAL_ERROR
             "BUILD_QT_APPS=ON requires Qt5 components: ${_qt5_components}")
     endif()
-endfunction()
+endmacro()
